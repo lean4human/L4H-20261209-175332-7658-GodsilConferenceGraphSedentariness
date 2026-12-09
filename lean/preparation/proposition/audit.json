@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At m = 1 the graph order is five and the adjacent-pair count is zero. For every permitted m, the degree lies strictly between zero and n - 1 as required in §10.",
+      "clause": "conference-graph",
+      "conclusion": "Every vertex of every graph with these parameters enters the square or nonsquare analysis. The family bound repeats the same graph domain after imposing the order cutoff.",
+      "definitions": "IsSRGWith (4 * m + 1) (2 * m) (m - 1) m packages the order, constant degree and the two counts of common neighbours, in the order used in the manuscript.",
+      "dependencies": "The tuple uses §10’s convention for strongly regular parameters. The conference specialization is the parameter family recorded in the fixed TrureTuring archive.",
+      "hypotheses": "The graph is finite and simple with decidable equality and adjacency in Lean. The constraint 1 ≤ m makes the natural subtraction m - 1 agree with the stated count.",
+      "nonvacuity": "The five-cycle and the 3 by 3 rook graph realize the conference parameters at orders five and nine, respectively, so both square cases of the graph assumption are represented.",
+      "quantifiers": "For every natural m ≥ 1, every finite vertex type, and every eligible simple graph on that type, the graph assumption precedes universal quantification over its vertices.",
+      "scope_and_credit": "Godsil supplies the strongly regular graph convention and asks about conference graphs. The archive spells out the integer-parameter formulation used for the registration.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At t = 0 the exponential is the identity and its diagonal squared modulus is one. Negative times are included in the real domain of the definition.",
+      "clause": "return-probability",
+      "conclusion": "The defined real output equals the u,u entry of the instantaneous mixing matrix, since entrywise multiplication by the complex conjugate gives the squared modulus.",
+      "definitions": "The adjacency entries lie in ℂ and the input matrix is (t : ℂ) times Complex.I times the adjacency matrix. The u,u entry of the exponential is taken before squaring its norm.",
+      "dependencies": "Section 1 defines U(t) = exp(itA) and its Schur product with the conjugate. The frozen normed-space exponential is applied to the corresponding complex matrix.",
+      "hypotheses": "The finite graph, decidable equality and decidable adjacency provide the complex square adjacency matrix. The square-order condition is imposed only by the later bounds.",
+      "nonvacuity": "Every vertex, including one of the five-cycle, admits time zero and time one as arguments of the same definition, yielding well-defined real return probabilities.",
+      "quantifiers": "The definition takes any qualifying graph G, vertex u, and real time t. The matrix exponential and diagonal evaluation are defined at every such time.",
+      "scope_and_credit": "Godsil’s walk convention fixes the sign of itA and the diagonal entry. The return-probability notation makes the source observable explicit for the registration.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The least arithmetically possible square order in the domain is nine, since order one is excluded and every order is one modulo four. Time zero belongs to the universal bound.",
+      "clause": "square-order",
+      "conclusion": "The probability is always at least 1/n² and equals 1/n² at some positive time. Taken together, the two obligations state the positive-time minimum.",
+      "definitions": "IsSquare tests the natural graph order. The reciprocal of the square of the real cast of 4m + 1 is the constant 1/n² in the manuscript.",
+      "dependencies": "This clause uses the shared conference predicate, the adjacency-walk probability definition, and exact equality at a positive time to express sharpness.",
+      "hypotheses": "The finite simple conference-graph assumptions apply throughout. In this branch 4m + 1 must be a perfect square and m must be at least one.",
+      "nonvacuity": "The 3 by 3 rook graph furnishes a qualifying square-order example. The positive-time equality is a substantive obligation at every vertex of that graph.",
+      "quantifiers": "For each qualifying graph and vertex at square order, the lower bound is universal over real t and the equality time is existential with 0 < t.",
+      "scope_and_credit": "The 2026 theorem of Meagher, Monterde and Nguyen supplies positivity in this branch. The fixed TrureTuring result supplies the sharp constant and attainment.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Order five is allowed. The case ε = 0 is outside the approximation hypothesis. The strict comparison uses a positive threshold and leaves zero attainment as a separate question.",
+      "clause": "nonsquare-order",
+      "conclusion": "Nonnegativity and a positive-time value below every ε > 0 together give infimum zero for the positive-time return probabilities.",
+      "definitions": "The order test is ¬ IsSquare (4 * m + 1). The frozen infimum reading uses a real lower bound of zero and strict approximation from below each positive threshold.",
+      "dependencies": "The squared norm gives the real-valued return probability. Strict approximation at positive times expresses the infimum through ordinary real inequalities.",
+      "hypotheses": "The same strongly regular parameters apply, now at a nonsquare natural order. The small-value assertion assumes ε > 0.",
+      "nonvacuity": "The five-cycle is a qualifying nonsquare graph, and the approximation requires witnesses even when ε is arbitrarily small and positive.",
+      "quantifiers": "For each qualifying graph and vertex at nonsquare order, nonnegativity holds for all real times. Each positive real ε has its own strictly positive witness time.",
+      "scope_and_credit": "This is the nonsquare component of the sharp reading in the fixed archive. The fixed TrureTuring result proves it for all the quantified graphs and vertices.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Order equal to N is included when it is admissible and realized. The positivity hypothesis excludes c = 0 and the witness condition excludes time zero.",
+      "clause": "uniform-in-order",
+      "conclusion": "Every vertex of every qualifying graph with order at least N has some strictly positive time at which its return probability is strictly below c.",
+      "definitions": "The graph order is 4m + 1 and the cutoff relation is N ≤ 4m + 1. The compared quantity is the same instantaneous diagonal probability.",
+      "dependencies": "The clause uses the same probability and graph definitions under a new quantifier order. The fixed upstream result discharges this conjunct with its family_small lemma.",
+      "hypotheses": "The threshold is a positive real, the order cutoff is a natural number, and each eligible graph satisfies exactly the conference parameters used in the first conjunct.",
+      "nonvacuity": "The assertion applies whenever a qualifying graph meets the cutoff. It gives a contradiction to a uniform positive floor for any family with unbounded realized orders.",
+      "quantifiers": "For each real c > 0 choose a natural N before choosing the order, graph or vertex. The positive time may depend on the graph and vertex as well as on c.",
+      "scope_and_credit": "The family bound is the across-orders reading documented by TrureTuring for Godsil’s question. It covers square and nonsquare realized orders.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "fb9f4c1b828cc4267bd3a8fa1141747ffe4268d340b3f0e2ae51853e09db7098",
+  "repository": "lean4human/L4H-20261209-175332-7658-GodsilConferenceGraphSedentariness",
+  "reviewer_operation": "site-review-vr-u8NLV9np1J1S6BvzQw2QTvIzTMYq0631j_ivlP7o",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript adopts the fixed archive’s sharp reading of the opening question in Godsil’s §13, p. 20. The probability definition is checked against §1, p. 2, and the graph assumptions against §10, p. 16, and the conference parameter specialization in the archive. The square clause covers both the bound and attainment. The nonsquare clause covers both nonnegativity and every positive threshold. The final conjunct covers the family reading with the cutoff chosen before graph and vertex. Section 12’s average-mixing estimate motivates the question, and the separate walk-regular proposal in §13 stands outside this registration.",
+  "source_digest": "a676bf8b97427f0b6ac4e8e1922dcea09a37c247feee26d81e5940855c77318e",
+  "target_id": "proposition"
+}

@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "A conference graph here is a finite simple graph with strongly regular parameters $(4m+1,2m,m-1,m)$ for $m\\ge1$. It has $4m+1$ vertices and degree $2m$ at every vertex. Adjacent pairs have $m-1$ common neighbours, and distinct nonadjacent pairs have $m$.",
+      "id": "conference-graph",
+      "lean_fragment": "  (∀ (m : ℕ), 1 ≤ m → ∀ (V : Type) [Fintype V] [DecidableEq V]\n    (G : SimpleGraph V) [DecidableRel G.Adj],\n    G.IsSRGWith (4 * m + 1) (2 * m) (m - 1) m → ∀ u : V,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $G$ be a conference graph on $n=4m+1$ vertices, where $m$ is a positive integer, and let $A$ be its adjacency matrix. For each vertex $u$, the continuous-time quantum walk has return probability\n$$\np_u(t)=M(t)_{u,u}=\\left|\\bigl[\\exp(itA)\\bigr]_{u,u}\\right|^2,\\qquad t\\in\\mathbb R.\n$$",
+      "id": "return-probability",
+      "lean_fragment": "noncomputable def godsilConferenceReturnProbability {V : Type} [Fintype V] [DecidableEq V]\n    (G : SimpleGraph V) [DecidableRel G.Adj] (u : V) (t : ℝ) : ℝ :=\n  ‖(NormedSpace.exp (((t : ℂ) * Complex.I) • G.adjMatrix ℂ)) u u‖ ^ 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "- If $n$ is a perfect square, then $p_u(t)\\ge 1/n^2$ for every real $t$, and equality holds at some $t>0$.",
+      "id": "square-order",
+      "lean_fragment": "    (IsSquare (4 * m + 1) →\n      (∀ t : ℝ, 1 / (4 * (m : ℝ) + 1) ^ 2 ≤ godsilConferenceReturnProbability G u t) ∧\n      (∃ t : ℝ, 0 < t ∧ godsilConferenceReturnProbability G u t =\n        1 / (4 * (m : ℝ) + 1) ^ 2)) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "- If $n$ is not a perfect square, then $p_u(t)\\ge 0$ for every real $t$. For every real $\\varepsilon>0$ there is a $t>0$ with $p_u(t)<\\varepsilon$.",
+      "id": "nonsquare-order",
+      "lean_fragment": "    (¬ IsSquare (4 * m + 1) →\n      (∀ t : ℝ, 0 ≤ godsilConferenceReturnProbability G u t) ∧\n      ∀ ε : ℝ, 0 < ε → ∃ t : ℝ, 0 < t ∧ godsilConferenceReturnProbability G u t < ε)) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For the bound across graph orders, show that for each real $c>0$ there is a natural number $N$ such that, for every such graph of order $n\\ge N$ and every vertex $u$, some $t>0$ satisfies $p_u(t)<c$.",
+      "id": "uniform-in-order",
+      "lean_fragment": "  ∀ c : ℝ, 0 < c → ∃ N : ℕ, ∀ (m : ℕ), 1 ≤ m → N ≤ 4 * m + 1 →\n    ∀ (V : Type) [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj],\n    G.IsSRGWith (4 * m + 1) (2 * m) (m - 1) m → ∀ u : V,\n    ∃ t : ℝ, 0 < t ∧ godsilConferenceReturnProbability G u t < c",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-d84e4c1506caed3a916ffd0368e28a80715dc914",
+  "reading": {
+    "en": {
+      "contribution": "The registration asks for the sharp time-uniform bound at each realized order and for arbitrarily small return probabilities at every sufficiently large realized order. At square orders the minimum is $1/n^2$ and is attained at a positive time. The infimum at nonsquare orders is zero.",
+      "credit": "Chris Godsil posed the question in the 2017 preprint. Meagher, Monterde and Nguyen supply square-order positivity through their theorem on integral walk-regular graphs. The fixed TrureTuring declaration proves the sharp classification and the large-order clause.",
+      "motivation": "Godsil’s time-averaged mixing estimate leaves the instantaneous diagonal entries of conference graphs open. These entries give the probabilities of returning to the starting vertex.",
+      "statement": "Let $G$ be a conference graph on $n=4m+1$ vertices, where $m$ is a positive integer, and let $A$ be its adjacency matrix. For each vertex $u$, the continuous-time quantum walk has return probability\n$$\np_u(t)=M(t)_{u,u}=\\left|\\bigl[\\exp(itA)\\bigr]_{u,u}\\right|^2,\\qquad t\\in\\mathbb R.\n$$\nGodsil asks whether these diagonal entries are bounded away from zero. Determine their sharp lower bounds by establishing the following classification for every such graph and vertex.\n\n- If $n$ is a perfect square, then $p_u(t)\\ge 1/n^2$ for every real $t$, and equality holds at some $t>0$.\n- If $n$ is not a perfect square, then $p_u(t)\\ge 0$ for every real $t$. For every real $\\varepsilon>0$ there is a $t>0$ with $p_u(t)<\\varepsilon$.\n\nFor the bound across graph orders, show that for each real $c>0$ there is a natural number $N$ such that, for every such graph of order $n\\ge N$ and every vertex $u$, some $t>0$ satisfies $p_u(t)<c$.",
+      "title": "Godsil’s conference-graph question on quantum-walk return probabilities"
+    },
+    "zh": {
+      "contribution": "登记命题要求确定每个实际图阶上对时间一致的最优下界，并控制所有充分大阶数。平方阶的最小值为 $1/n^2$，在正时间达到。非平方阶的下确界为零。",
+      "credit": "Chris Godsil 在 2017 年预印本中提出原问题。Meagher、Monterde 和 Nguyen 关于整谱游走正则图的定理给出平方阶的正性。TrureTuring 的固定声明证明最优下界分类及充分大阶数的结论。",
+      "motivation": "Godsil 对平均混合矩阵的估计留下了会议图瞬时对角元的问题。该对角元表示连续时间量子游走回到起点的概率。",
+      "statement": "设 $G$ 是一张有 $n=4m+1$ 个顶点的会议图，其中 $m$ 为正整数，$A$ 为其邻接矩阵。对任意顶点 $u$，连续时间量子游走的回返概率为\n$$\np_u(t)=M(t)_{u,u}=\\left|\\bigl[\\exp(itA)\\bigr]_{u,u}\\right|^2,\\qquad t\\in\\mathbb R.\n$$\nGodsil 问这些对角元是否有严格正的下界。请对每张这样的图及其每个顶点证明以下分类，确定回返概率的最优下界。\n\n- 若 $n$ 是完全平方数，则对所有实数 $t$ 都有 $p_u(t)\\ge 1/n^2$，且存在 $t>0$ 使等号成立。\n- 若 $n$ 不是完全平方数，则对所有实数 $t$ 都有 $p_u(t)\\ge 0$，且对每个实数 $\\varepsilon>0$，均存在 $t>0$ 使 $p_u(t)<\\varepsilon$。\n\n对跨阶数的下界，证明对每个实数 $c>0$，都存在自然数 $N$，使得对任意阶数 $n\\ge N$ 的上述会议图及其任意顶点 $u$，均存在 $t>0$ 使 $p_u(t)<c$。",
+      "title": "Godsil 关于会议图量子游走回返概率的问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-175332-7658-GodsilConferenceGraphSedentariness",
+  "review_scope": {
+    "boundary_cases": "At m = 1 the order is five and the adjacent common-neighbour count is zero. The hypothesis m ≥ 1 excludes the order-one degeneracy. Time zero is included in universal bounds and gives return probability one. Every existential witness is strictly positive in time.",
+    "correspondence": {
+      "conclusion": "At square orders the return probability is at least 1/n² for all real times and reaches that value at a positive time. At nonsquare orders it is nonnegative and falls below every positive threshold at a positive time. A single natural cutoff for each positive c works for every graph and vertex beyond that cutoff.",
+      "correspondence": "The Lean scalar (t : ℂ) * Complex.I multiplies the complex adjacency matrix before exponentiation, and its u,u entry has its norm squared. IsSRGWith imposes the four graph parameters. IsSquare and its negation split the order, and every strict threshold uses an existential positive time.",
+      "definitions": "Section 1, p. 2, uses the adjacency-matrix exponential exp(itA) and the entrywise product with its complex conjugate. Section 10, p. 16, specifies the order, degree and common-neighbour counts. The conference specialization in the frozen manuscript uses n = 4m + 1 and parameters (n, 2m, m − 1, m).",
+      "hypotheses": "Every graph is finite and simple with these strongly regular parameters for a natural m at least one. Both branches quantify over every vertex. The square and nonsquare hypotheses concern the order n. Each approximation threshold is a strictly positive real number.",
+      "reviewer": "site-review-vr-u8NLV9np1J1S6BvzQw2QTvIzTMYq0631j_ivlP7o",
+      "scope": "Godsil’s question supplies the instantaneous diagonal-entry problem. The fixed TrureTuring reading resolves the ambiguity between a bound on each fixed graph and a common bound across orders, and asks for sharp values. The second paragraph of §13 raises a separate walk-regular extension.",
+      "source_statement": "In arXiv:1710.11192v1, §13, p. 20, opening paragraph, Chris Godsil asks “We do not know whether, for conference graphs, the diagonal entries of M(t) can be bounded away from zero.”"
+    },
+    "dependencies": "The return probability uses the adjacency-matrix walk convention from §1 and the graph parameters use §10. The fixed target imports Mathlib. The 2026 partial result supplies background credit, and the separate proof candidate invokes TrureTuring result through hamiltonianPropagator_neg.",
+    "domains": "The graph order, square predicate and order cutoff are natural-valued. Vertices form a finite type with decidable equality and the simple graph has decidable adjacency. The adjacency matrix and exponential are complex. Time, return probability and thresholds are real.",
+    "nonvacuity": "The five-cycle realizes the nonsquare parameters (5, 2, 0, 1) and the 3 by 3 rook graph realizes the square parameters (9, 4, 1, 2). The positive-time value set contains the time-one value at every vertex of a qualifying graph. The order cutoff concerns whichever qualifying graphs exist.",
+    "preparer": "site-publication-d84e4c1506caed3a916ffd0368e28a80715dc914",
+    "reviewer": "site-review-vr-u8NLV9np1J1S6BvzQw2QTvIzTMYq0631j_ivlP7o",
+    "source_sha256": "a676bf8b97427f0b6ac4e8e1922dcea09a37c247feee26d81e5940855c77318e",
+    "target_digest": "ec431bdafed2849cab0fe033c8df85968f68f51de66cca6f624bd1956ab9f7fb"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Chris Godsil"
+    ],
+    "locator": "arXiv:1710.11192v1, §13 “Questions?”, p. 20, opening paragraph. TeX source conemix.tex, lines 1037–1038.",
+    "path": "README.md",
+    "prior_credit": "Chris Godsil posed the diagonal-entry question in §13. The 2026 result of Meagher, Monterde and Nguyen gives positivity at square orders. TrureTuring formalized the sharp minimum at square orders, the zero infimum at nonsquare orders, and the large-order estimate for arbitrary positive thresholds.",
+    "revision": "d84e4c1506caed3a916ffd0368e28a80715dc914",
+    "sha256": "a676bf8b97427f0b6ac4e8e1922dcea09a37c247feee26d81e5940855c77318e"
+  },
+  "source_digest": "a676bf8b97427f0b6ac4e8e1922dcea09a37c247feee26d81e5940855c77318e",
+  "sources": {
+    "README.md": {
+      "sha256": "a676bf8b97427f0b6ac4e8e1922dcea09a37c247feee26d81e5940855c77318e"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Matrix\n\n/-- The return probability for the adjacency-matrix walk with convention exp(itA). -/\nnoncomputable def godsilConferenceReturnProbability {V : Type} [Fintype V] [DecidableEq V]\n    (G : SimpleGraph V) [DecidableRel G.Adj] (u : V) (t : ℝ) : ℝ :=\n  ‖(NormedSpace.exp (((t : ℂ) * Complex.I) • G.adjMatrix ℂ)) u u‖ ^ 2\n\n/-- The sharp single-graph and uniform-in-order readings of Godsil's Section 13 question. -/\ndef wishpool_target_prop : Prop :=\n  (∀ (m : ℕ), 1 ≤ m → ∀ (V : Type) [Fintype V] [DecidableEq V]\n    (G : SimpleGraph V) [DecidableRel G.Adj],\n    G.IsSRGWith (4 * m + 1) (2 * m) (m - 1) m → ∀ u : V,\n    (IsSquare (4 * m + 1) →\n      (∀ t : ℝ, 1 / (4 * (m : ℝ) + 1) ^ 2 ≤ godsilConferenceReturnProbability G u t) ∧\n      (∃ t : ℝ, 0 < t ∧ godsilConferenceReturnProbability G u t =\n        1 / (4 * (m : ℝ) + 1) ^ 2)) ∧\n    (¬ IsSquare (4 * m + 1) →\n      (∀ t : ℝ, 0 ≤ godsilConferenceReturnProbability G u t) ∧\n      ∀ ε : ℝ, 0 < ε → ∃ t : ℝ, 0 < t ∧ godsilConferenceReturnProbability G u t < ε)) ∧\n  ∀ c : ℝ, 0 < c → ∃ N : ℕ, ∀ (m : ℕ), 1 ≤ m → N ≤ 4 * m + 1 →\n    ∀ (V : Type) [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj],\n    G.IsSRGWith (4 * m + 1) (2 * m) (m - 1) m → ∀ u : V,\n    ∃ t : ℝ, 0 < t ∧ godsilConferenceReturnProbability G u t < c\n",
+    "state": "preparing",
+    "target_digest": "ec431bdafed2849cab0fe033c8df85968f68f51de66cca6f624bd1956ab9f7fb"
+  },
+  "target_id": "proposition"
+}

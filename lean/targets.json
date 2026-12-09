@@ -24,6 +24,30 @@
           "value": "这一分类确定了哪些阶数的会议图在起点处的回返概率具有对时间一致的正下界。平方阶的最优下界还刻画了这个保证随图阶数增长而衰减的幅度。"
         }
       },
+      "review": {
+        "boundary_cases": "At m = 1 the order is five and the adjacent common-neighbour count is zero. The hypothesis m ≥ 1 excludes the order-one degeneracy. Time zero is included in universal bounds and gives return probability one. Every existential witness is strictly positive in time.",
+        "correspondence": {
+          "conclusion": "At square orders the return probability is at least 1/n² for all real times and reaches that value at a positive time. At nonsquare orders it is nonnegative and falls below every positive threshold at a positive time. A single natural cutoff for each positive c works for every graph and vertex beyond that cutoff.",
+          "correspondence": "The Lean scalar (t : ℂ) * Complex.I multiplies the complex adjacency matrix before exponentiation, and its u,u entry has its norm squared. IsSRGWith imposes the four graph parameters. IsSquare and its negation split the order, and every strict threshold uses an existential positive time.",
+          "definitions": "Section 1, p. 2, uses the adjacency-matrix exponential exp(itA) and the entrywise product with its complex conjugate. Section 10, p. 16, specifies the order, degree and common-neighbour counts. The conference specialization in the frozen manuscript uses n = 4m + 1 and parameters (n, 2m, m − 1, m).",
+          "hypotheses": "Every graph is finite and simple with these strongly regular parameters for a natural m at least one. Both branches quantify over every vertex. The square and nonsquare hypotheses concern the order n. Each approximation threshold is a strictly positive real number.",
+          "reviewer": "site-review-vr-u8NLV9np1J1S6BvzQw2QTvIzTMYq0631j_ivlP7o",
+          "scope": "Godsil’s question supplies the instantaneous diagonal-entry problem. The fixed TrureTuring reading resolves the ambiguity between a bound on each fixed graph and a common bound across orders, and asks for sharp values. The second paragraph of §13 raises a separate walk-regular extension.",
+          "source_statement": "In arXiv:1710.11192v1, §13, p. 20, opening paragraph, Chris Godsil asks “We do not know whether, for conference graphs, the diagonal entries of M(t) can be bounded away from zero.”"
+        },
+        "dependencies": "The return probability uses the adjacency-matrix walk convention from §1 and the graph parameters use §10. The fixed target imports Mathlib. The 2026 partial result supplies background credit, and the separate proof candidate invokes TrureTuring result through hamiltonianPropagator_neg.",
+        "domains": "The graph order, square predicate and order cutoff are natural-valued. Vertices form a finite type with decidable equality and the simple graph has decidable adjacency. The adjacency matrix and exponential are complex. Time, return probability and thresholds are real.",
+        "evidence": {
+          "audit_sha256": "0797ae0b2737c64b22e71002edbd721203b19ca24e5015c889f79ad38f8d18be",
+          "owner_pull_request": 1,
+          "proposal_sha256": "fb9f4c1b828cc4267bd3a8fa1141747ffe4268d340b3f0e2ae51853e09db7098"
+        },
+        "nonvacuity": "The five-cycle realizes the nonsquare parameters (5, 2, 0, 1) and the 3 by 3 rook graph realizes the square parameters (9, 4, 1, 2). The positive-time value set contains the time-one value at every vertex of a qualifying graph. The order cutoff concerns whichever qualifying graphs exist.",
+        "preparer": "site-publication-d84e4c1506caed3a916ffd0368e28a80715dc914",
+        "reviewer": "site-review-vr-u8NLV9np1J1S6BvzQw2QTvIzTMYq0631j_ivlP7o",
+        "source_sha256": "a676bf8b97427f0b6ac4e8e1922dcea09a37c247feee26d81e5940855c77318e",
+        "target_digest": "ec431bdafed2849cab0fe033c8df85968f68f51de66cca6f624bd1956ab9f7fb"
+      },
       "source": {
         "authors": [
           "Chris Godsil"
@@ -34,7 +58,7 @@
         "revision": "d84e4c1506caed3a916ffd0368e28a80715dc914",
         "sha256": "a676bf8b97427f0b6ac4e8e1922dcea09a37c247feee26d81e5940855c77318e"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "ec431bdafed2849cab0fe033c8df85968f68f51de66cca6f624bd1956ab9f7fb"
     }
   }
